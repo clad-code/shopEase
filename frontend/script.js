@@ -1,5 +1,5 @@
 let PRODUCTS = []
-const API = 'https://server-rho-eight-38.vercel.app/'
+const API = 'https://server-rho-eight-38.vercel.app'
 
 function formatCurrency(unit){
     return `Ksh.${(Math.floor(unit*129)).toFixed(2)}`
