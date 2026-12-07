@@ -1,0 +1,25 @@
+const products = [
+  { id: 1, title: "Wireless Headphones", price: 89.99, category: "electronics", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80" },
+  { id: 2, title: "Minimalist Leather Watch", price: 149.50, category: "accessories", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" },
+  { id: 3, title: "Classic Cotton Hoodie", price: 45.00, category: "fashion", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80" },
+  { id: 4, title: "Mechanical Gaming Keyboard", price: 110.00, category: "electronics", image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&q=80" },
+  { id: 5, title: "Polarized Sports Sunglasses", price: 35.00, category: "accessories", image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80" },
+  { id: 6, title: "Leather Biker Jacket", price: 129.99, category: "fashion", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80" },
+  { id: 7, title: "Red Street Sneakers", price: 95.00, category: "footwear", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" },
+  { id: 8, title: "Smart Fitness Watch", price: 199.00, category: "electronics", image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&q=80" },
+  { id: 9, title: "Vintage Film Camera", price: 240.00, category: "electronics", image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&q=80" },
+  { id: 10, title: "Everyday Travel Backpack", price: 59.99, category: "accessories", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" },
+  { id: 11, title: "Flagship Smartphone", price: 699.00, category: "electronics", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80" },
+  { id: 12, title: "Ultrabook Laptop", price: 899.00, category: "electronics", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=80" },
+  { id: 13, title: "Ergonomic Wireless Mouse", price: 29.99, category: "electronics", image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600&q=80" },
+  { id: 14, title: "Portable Bluetooth Speaker", price: 54.99, category: "electronics", image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&q=80" },
+  { id: 15, title: "Designer Leather Handbag", price: 175.00, category: "accessories", image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80" },
+  { id: 16, title: "Slim Fit Blue Jeans", price: 52.00, category: "fashion", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80" },
+  { id: 17, title: "Essential White T-Shirt", price: 19.99, category: "fashion", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80" },
+  { id: 18, title: "Lightweight Running Shoes", price: 84.50, category: "footwear", image: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80" },
+  { id: 19, title: "Classic Baseball Cap", price: 18.00, category: "accessories", image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&q=80" },
+  { id: 20, title: "Luxury Perfume Bottle", price: 72.00, category: "beauty", image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&q=80" },
+  { id: 21, title: "True Wireless Earbuds", price: 69.99, category: "electronics", image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&q=80" },
+  { id: 22, title: "Slim Leather Wallet", price: 32.00, category: "accessories", image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80" }
+];
+module.exports = products
