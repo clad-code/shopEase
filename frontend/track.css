@@ -1,0 +1,260 @@
+/* Core Global Settings */
+.shopease-body {
+  background-color: #0f172a; /* Slate 900 matches earlier pages */
+  color: #cbd5e1;
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+.tracking-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tracking-header {
+  margin-bottom: 32px;
+}
+
+.tracking-header h1 {
+  color: #ffffff;
+  margin: 0 0 8px 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+.tracking-header p {
+  color: #94a3b8;
+  margin: 0;
+}
+
+.highlight-text {
+  color: #4f46e5; /* Indigo */
+  font-weight: 600;
+}
+
+/* Page Layout Grid Engine */
+.tracking-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 992px) {
+  .tracking-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* Card Foundations */
+.card {
+  background-color: #1e293b; /* Slate 800 */
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.card-title {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 24px 0;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 12px;
+}
+
+.sidebar-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Timeline Vertical Stepper UI Engine */
+.tracking-timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 8px;
+}
+
+.timeline-step {
+  display: flex;
+  gap: 20px;
+  position: relative;
+  padding-bottom: 32px;
+}
+
+/* Draw line linking statuses */
+.timeline-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 32px;
+  bottom: 0;
+  width: 2px;
+  background-color: #334155;
+}
+
+.timeline-step.completed:not(:last-child)::after {
+  background-color: #10b981; /* Green line if complete */
+}
+
+/* Step Node Indicators */
+.step-indicator {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.timeline-step.completed .step-indicator {
+  background-color: #10b981;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.timeline-step.active .step-indicator {
+  background-color: #1e293b;
+  border: 2px solid #4f46e5;
+}
+
+.pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #4f46e5;
+  animation: pulseEffect 1.5s infinite ease-in-out;
+}
+
+/* Inner Text Elements */
+.step-content h3 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.timeline-step.completed .step-content h3,
+.timeline-step.active .step-content h3 {
+  color: #ffffff;
+}
+
+.step-time {
+  margin: 0 0 6px 0;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.step-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+/* Sidebar Informational Data Blocks */
+.logistics-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-group label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.info-group p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+
+.copy-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0f172a;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.95rem;
+}
+
+.action-link-btn {
+  background: none;
+  border: none;
+  color: #4f46e5;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.action-link-btn:hover {
+  text-decoration: underline;
+}
+
+/* Item Order Breakdowns */
+.item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+}
+
+.item-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #334155;
+  font-size: 0.9rem;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item-name {
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.item-qty {
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.item-price {
+  color: #ffffff;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.total-amount {
+  font-size: 1.25rem;
+  color: #10b981;
+}
+
+/* Keyframes pulse script hook */
+@keyframes pulseEffect {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.6; }
+}
