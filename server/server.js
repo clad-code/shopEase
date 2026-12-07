@@ -9,12 +9,17 @@ const orderRouter = require('./routes/orderRoutes')
 
 //middlewares
 
-app.use(express.json())
 app.use(cors({
-    origin: "https://clad-code.github.io",
+    origin: [
+        "https://clad-code.github.io",
+        "http://localhost:5500",
+        "http://127.0.0.1:5500"
+    ],
     methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true
 }));
+app.use(express.json())
 
 app.use('/api/products',productRouter)
 app.use('/',orderRouter)
