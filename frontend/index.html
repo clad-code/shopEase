@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist E-Commerce Store</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="navbar container">
+            <a href="#" class="logo">Shop<span>Ease</span></a>
+            
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search products...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <div class="cart-icon" id="cart-icon-btn">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Storefront -->
+    <main class="container">
+        <!-- Category Filters -->
+        <section class="filters">
+            <button class="filter-btn active" data-category="all">All Items</button>
+            <button class="filter-btn" data-category="electronics">Electronics</button>
+            <button class="filter-btn" data-category="fashion">Fashion</button>
+            <button class="filter-btn" data-category="accessories">Accessories</button>
+        </section>
+
+        <!-- Product Grid Display -->
+        <section class="products-grid" id="products-container">
+            <!-- Dynamically injected via JavaScript -->
+        </section>
+    </main>
+
+    <!-- Slide-out Shopping Cart Drawer -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Shopping Cart</h3>
+            <i class="fa-solid fa-xmark close-cart" id="close-cart-btn"></i>
+        </div>
+        
+        <div class="cart-items-container" id="cart-items">
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <footer class="shopease-footer">
+        <div class="footer-container">
+            
+            <!-- Brand / About Column -->
+            <div class="footer-col col-brand">
+            <a href="#" class="footer-logo">🛍️ ShopEase</a>
+            <p class="footer-description">
+                Your ultimate destination for fashion, premium electronics, and modern accessories. We make your online shopping seamless, secure, and completely effortless.
+            </p>
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook" class="social-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.8z"/></svg>
+                </a>
+                <a href="#" aria-label="Instagram" class="social-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+            </div>
+            </div>
+
+            <!-- Links Columns -->
+            <div class="footer-col">
+            <h3 class="col-title">Shop Categories</h3>
+            <ul class="footer-links">
+                <li><a href="#">Electronics</a></li>
+                <li><a href="#">Fashion & Apparel</a></li>
+                <li><a href="#">Accessories</a></li>
+            </ul>
+            </div>
+
+            <div class="footer-col">
+            <h3 class="col-title">Customer Assistant</h3>
+            <ul class="footer-links">
+                <li><a href="#">Track Your Order</a></li>
+                <li><a href="#">Shipping & Delivery</a></li>
+                <li><a href="#">Returns & Refunds</a></li>
+            </ul>
+            </div>
+
+            <!-- Newsletter Column -->
+            <div class="footer-col col-newsletter">
+            <h3 class="col-title">Stay Updated</h3>
+            <p class="newsletter-text">Subscribe to receive exclusive deals and early discount access.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault();">
+                <input type="email" placeholder="Your email address" required class="newsletter-input" />
+                <button type="submit" class="newsletter-btn">Join</button>
+            </form>
+            </div>
+
+        </div>
+
+        <!-- Bottom Copyright Bar -->
+        <div class="footer-bottom">
+            <div class="bottom-container">
+            <p>&copy; 2026 ShopEase Inc. All rights reserved.</p>
+            <div class="bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
