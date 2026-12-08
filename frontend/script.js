@@ -1,15 +1,15 @@
-let PRODUCTS = []
-const API = 'https://server-rho-eight-38.vercel.app'
+export let PRODUCTS = []
+const API = 'http://localhost:5000'
 
 function formatCurrency(unit){
-    return `Ksh.${(Math.floor(unit*129)).toFixed(2)}`
+    return `Ksh.${(Math.floor(unit*12)).toFixed(2)}`
 }
 
-let cart = [];
+export let cart = [];
 let order = [];
 let currentCategory = "all";
 let searchQuery = "";
-
+let orderPost = {}
 
 // DOM Elements Definitions
 const productsContainer = document.getElementById('products-container');
@@ -199,7 +199,8 @@ checkoutBtn.addEventListener('click',async () => {
             items : cart
         })
     })
-
+    orderPost = await postOrder.json()
+    showOrderSuccessToast(orderPost.order.id)
 
     cart = [];
     updateCart();
@@ -222,7 +223,7 @@ function showCartToast() {
         Added <strong></strong> to your cart!
       </div>
     </div>
-    <a href="/cart" class="toast-action">View Cart →</a>
+    <a href="./cart.html" class="toast-action">View Cart →</a>
   `;
 
   // 3. Mount to portal wrapper
@@ -241,5 +242,43 @@ function showCartToast() {
   }, 3500);
 }
 
+
+function showOrderSuccessToast(orderId) {
+  const container = document.getElementById('success-toast-container');
+  if (!container) return;
+
+  // 1. Build fresh DOM node element
+  const toast = document.createElement('div');
+  toast.className = 'order-toast';
+
+  // 2. Load context specific string layout template literal
+  toast.innerHTML = `
+    <div class="order-toast-content">
+      <div class="order-toast-icon">✓</div>
+      <div class="order-toast-text">
+        <h4>Order Placed Successfully!</h4>
+        <p>ID: #${orderId}</p>
+      </div>
+    </div>
+    <a href="./track-order.html" class="order-toast-action">Track Order</a>
+  `;
+
+  // 3. Attach layout node inside DOM engine pipeline
+  container.appendChild(toast);
+
+  // 4. Fire automated cleanup process thread after 4.5 seconds
+  setTimeout(() => {
+    toast.classList.add('hide-out');
+    
+    toast.addEventListener('animationend', (event) => {
+      if (event.animationName === 'orderSlideOut') {
+        toast.remove();
+      }
+    });
+  }, 4500);
+}
+
+
+//document.querySelector(".newsletter-btn").addEventListener("")
 
 renderProducts();

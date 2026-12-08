@@ -240,27 +240,6 @@
         </form>
     </div>
 
-    <script>
-        function switchForm(type) {
-            const loginForm = document.getElementById('login-form');
-            const signupForm = document.getElementById('signup-form');
-            const buttons = document.querySelectorAll('.toggle-btn');
-            const subtext = document.getElementById('brand-subtext');
-
-            if (type === 'login') {
-                loginForm.classList.add('active');
-                signupForm.classList.remove('active');
-                buttons[0].classList.add('active');
-                buttons[1].classList.remove('active');
-                subtext.innerText = "Welcome back! Please log in.";
-            } else {
-                signupForm.classList.add('active');
-                loginForm.classList.remove('active');
-                buttons[1].classList.add('active');
-                buttons[0].classList.remove('active');
-                subtext.innerText = "Join our e-commerce community today.";
-            }
-        }
-    </script>
+    <script src="login.js"></script>
 </body>
 </html>

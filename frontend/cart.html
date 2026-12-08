@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout & Cart</title>
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+  <!-- Top Site Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-logo">
+        <i class="fa-solid fa-bag-shopping"></i> MyStore
+      </a>
+      <div class="header-title">
+        Checkout (<span id="header-items-count">0 items</span>)
+      </div>
+      <a href="index.html" class="continue-link">
+        <i class="fa-solid fa-arrow-left"></i> Continue Shopping
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Page Content -->
+  <main class="page-wrapper">
+    <h2 class="section-heading">Review your order</h2>
+
+    <div class="checkout-grid">
+      <!-- LEFT SIDE: Order Items -->
+      <section class="left-column">
+        <div class="delivery-banner">
+          <i class="fa-solid fa-truck-fast"></i>
+          <span>Default Delivery Date: <strong id="selected-delivery-banner">Calculating...</strong></span>
+        </div>
+
+        <div class="cart-items-container" id="cart-items"></div>
+      </section>
+
+      <!-- RIGHT SIDE: Delivery Options & Order Summary -->
+      <aside class="right-column">
+        <!-- Delivery Date Selector Card -->
+        <div class="card delivery-card">
+          <h3>Choose a delivery option</h3>
+          <div class="delivery-options">
+            <label class="delivery-option">
+              <input type="radio" name="delivery" value="0" checked>
+              <div class="option-details">
+                <span class="option-date" id="date-standard">Calculating...</span>
+                <span class="option-price">FREE Standard Shipping</span>
+              </div>
+            </label>
+
+            <label class="delivery-option">
+              <input type="radio" name="delivery" value="25">
+              <div class="option-details">
+                <span class="option-date" id="date-express">Calculating...</span>
+                <span class="option-price">Ksh.300.00 - Express Shipping</span>
+              </div>
+            </label>
+
+            <label class="delivery-option">
+              <input type="radio" name="delivery" value="50">
+              <div class="option-details">
+                <span class="option-date" id="date-priority">Calculating...</span>
+                <span class="option-price">Ksh.600.00 - Next-Day Priority</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Order Summary Card -->
+        <div class="card summary-card">
+          <h3>Order Summary</h3>
+
+          <div class="summary-line">
+            <span>Items ordered (<span id="summary-items-count">0</span>):</span>
+            <span id="summary-subtotal">Ksh.0.00</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Shipping &amp; handling:</span>
+            <span id="summary-delivery">Ksh.0.00</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Estimated delivery:</span>
+            <span id="summary-delivery-date" class="highlight-date">--</span>
+          </div>
+
+          <hr class="summary-divider">
+
+          <div class="summary-line total-line">
+            <span>Order total:</span>
+            <span id="cart-total">Ksh.0.00</span>
+          </div>
+
+          <button class="place-order-btn" id="place-order-btn">Place your order</button>
+          <p class="order-feedback" id="order-feedback"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="cart.js"></script>
+</body>
+</html>
