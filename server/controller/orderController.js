@@ -1,10 +1,6 @@
 let cart = []
 const orders = []
 
-function sendMails(){
-    console.log("Hello")
-}
-
 const addCartItem = (req,res) => {
     const { id,quantity } = req.body
     const matchingId = cart.find(cart => cart.id === Number(id))
@@ -21,6 +17,18 @@ const addCartItem = (req,res) => {
         cart
     })
 }
+const changeQuantity = (req, res) => {
+    const { id,updater } = req.body;
+    const matchingItem = cart.find(item => item.id === Number(id));
+    if (!matchingItem) {
+        return res.status(404).json({ message: "Item not found in cart" });
+    }
+    matchingItem.quantity += Number(updater);
+    return res.status(200).json({ 
+        message: "Quantity updated successfully", 
+        cart 
+    });
+};
 
 const getCartItems= (req,res)=>{
     res.status(200).json({
