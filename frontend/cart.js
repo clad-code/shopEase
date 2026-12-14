@@ -4,8 +4,8 @@ function formatCurrency(unit) {
   return `Ksh.${(Math.floor(unit * 12)).toFixed(2)}`;
 }
 
-let PRODUCTS = [];
-let cart = [];
+let cart = []
+let PRODUCTS = []
 let subtotalValue = 0;
 
 const cartItemsContainer = document.getElementById('cart-items');
@@ -80,7 +80,6 @@ async function updateCart() {
   const responseItems = await fetch(`${API}/api/cart`);
   const cartItems = await responseItems.json();
   cart = cartItems.cart || [];
-
   cartItemsContainer.innerHTML = '';
   subtotalValue = 0;
   let totalItemsCount = 0;
@@ -157,6 +156,7 @@ placeOrderBtn.addEventListener('click', async () => {
   const { deliveryUnit, deliveryDate } = getSelectedDeliveryOption();
 
   const orderPayload = {
+    orderId : crypto.randomUUID(),
     items: cart,
     totalItems: cart.reduce((sum, item) => sum + item.quantity, 0),
     subtotal: subtotalValue,
